@@ -1,5 +1,8 @@
-<span id="facets-list" aria-live="polite" aria-atomic="true" role="button" class={
-  "list-none inline m-0 cursor-pointer text-primary select-none " + 
+<button id="facets-list" 
+  aria-live="polite" aria-atomic="true" aria-description="Click to cycle through descriptions." 
+  class={
+  "bg-transparent p-0 text-[1em] font-[inherit] border-none " +
+  "inline m-0 cursor-pointer text-primary select-none " + 
   "[&_span]:text-[1em] [&_span]:hidden [&>[aria-current=true]]:inline"}>
   <span aria-current="true">a Frontend Engineer</span>
   <span>a little bit Fullstack</span>
@@ -7,7 +10,7 @@
   <span>I prefer owning a project, but love cooperating</span>
   <span>an amateur BBJ practioner</span>
   <span>I like working out outside</span>
-</span>
+</button>
 <script>
   document.addEventListener("astro:page-load", () => {
     const facetsList = document.getElementById('facets-list');
