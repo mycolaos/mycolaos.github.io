@@ -1,5 +1,6 @@
-<button id="facets-list" 
-  aria-live="polite" aria-atomic="true" aria-description="Click to cycle through descriptions." 
+<a id="facets-list" 
+  href="#"
+  role="button" aria-live="polite" aria-atomic="true" aria-description="Click to cycle through descriptions." 
   class={
   "bg-transparent p-0 text-[1em] font-[inherit] border-none " +
   "inline m-0 cursor-pointer text-primary select-none " + 
@@ -10,7 +11,7 @@
   <span>I prefer owning a project, but love cooperating</span>
   <span>an amateur BBJ practioner</span>
   <span>I like working out outside</span>
-</button>
+</a>
 <script>
   document.addEventListener("astro:page-load", () => {
     const facetsList = document.getElementById('facets-list');
@@ -19,7 +20,8 @@
       return;
     }
 
-    facetsList.addEventListener('click', () => {      
+    facetsList.addEventListener('click', (event) => {     
+      event.preventDefault(); 
       const current = facetsList.querySelector('[aria-current=true]');
       const next = current?.nextElementSibling || facetsList.firstElementChild;
       current?.removeAttribute('aria-current');
